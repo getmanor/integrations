@@ -5,3 +5,10 @@ node_modules/
 *.jar
 *.class
 *.log
+# Local meter recordings and observations
+*.mp4
+*.webm
+*.mov
+*.rgba
+calibration.json
+readings.jsonl

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device integrations · MANOR</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#devices">Skip to devices</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <span class="wordmark">MANOR</span>
+      <span class="kit-label">Integrations kit</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Device integrations</h1>
+        <p>Explore sample readings and try supported controls with synthetic devices.</p>
+      </div>
+      <button class="reset" type="button" id="reset">Reset examples</button>
+    </section>
+    <nav class="phase-nav" aria-label="Integration phases">
+      <a href="#phase-1">Environment &amp; lighting</a>
+      <a href="#phase-2">Home &amp; garden</a>
+      <a href="#phase-3">Climate &amp; metering</a>
+    </nav>
+    <p id="message" class="message" role="status" aria-atomic="true"></p>
+    <noscript><p>Enable JavaScript to read and control the example devices.</p></noscript>
+    <div id="devices" tabindex="-1"></div>
+  </main>
+</body>
+</html>
