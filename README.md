@@ -39,6 +39,8 @@ node snapshot-v2.mjs
 node preview-v2.mjs
 ```
 
+Try the [interactive browser demo](demo/README.md) to switch a sample plug, dim a light and reset your changes. The [Swift and Kotlin controls](docs/controls.md) can build the same simulated commands.
+
 These examples model readings from invented records. You provide the mapping from a source you control. They include no vendor connections or sign-in flow. See the [v2 contract](CONTRACT.md#device-snapshot-v2) and [three client previews](clients/README.md#device-snapshot-v2).
 
 ### Read a water meter with a camera
