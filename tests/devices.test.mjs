@@ -9,7 +9,8 @@ test('v2 covers plugs, lights and cameras without changing v1 or mutating input'
   assert.equal(result.schemaVersion, 2)
   assert.deepEqual(sample, before)
   assert.equal(result.devices.length, sample.length)
-  assert.deepEqual(providers, ['tplink', 'camera'])
+  assert.ok(providers.includes('tplink'))
+  assert.ok(providers.includes('camera'))
   assert.deepEqual([...new Set(result.devices.map(d => d.provider))], providers)
   assert.deepEqual(snapshot(), old)
   assert.equal(old.schemaVersion, 1)
@@ -26,7 +27,7 @@ test('no adapter presents stale or disconnected data as current', () => {
 })
 
 test('unknown providers, duplicate devices, corrupt health and ambiguous IDs are rejected', () => {
-  const [example] = examples()
+  const example = examples().find(entry => entry.provider === 'tplink')
   assert.throws(() => snapshotV2([example,example]), /Duplicate/)
   assert.throws(() => snapshotV2(new Array(1)), /Invalid device entry/)
   assert.throws(() => snapshotV2([null]), /Invalid device entry/)
@@ -53,16 +54,17 @@ test('a command selects a provider and device, even when a camera has the same I
 test('the browser can keep a dimming change across a power cycle without changing the starter snapshot', () => {
   const original = examples()
   const initial = snapshotV2(original)
+  const isLamp = device => device.provider === 'tplink' && device.id === 'light-a'
   let entries = original
   for (const [key,value] of [['power',false],['brightness',36],['power',true]]) {
     const step = applySimulation({provider:'tplink',id:'light-a',key,value},entries)
     entries = step.entries
-    assert.deepEqual(step.device,snapshotV2(entries).devices.find(d => d.id === 'light-a'))
+    assert.deepEqual(step.device,snapshotV2(entries).devices.find(isLamp))
   }
   const current = snapshotV2(entries)
-  const lamp = current.devices.find(d => d.id === 'light-a')
+  const lamp = current.devices.find(isLamp)
   assert.deepEqual(lamp.readings.map(r => r.value),[true,36])
-  assert.deepEqual(current.devices.filter(d => d !== lamp),initial.devices.filter(d => d.id !== 'light-a'))
+  assert.deepEqual(current.devices.filter(d => d !== lamp),initial.devices.filter(d => !isLamp(d)))
   assert.deepEqual(snapshotV2(original),initial)
   assert.deepEqual(snapshotV2(),initial)
 })

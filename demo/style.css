@@ -31,7 +31,8 @@ code { display: block; font-size: .8125rem; padding-top: .25rem; }
 input { min-width: 4rem; flex: 1; accent-color: var(--accent); cursor: pointer; }
 output, dd { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); text-align: right; }
 output { min-width: 3rem; }
-dl { display: grid; grid-template-columns: 1fr auto; gap: .38rem; }
+h2, dt, dd { overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: .38rem; }
 #message { color: var(--accent); min-height: 1.5rem; margin-block: 1rem; }
 details { border: 1px solid var(--line); border-radius: .6rem; background: white; }
 summary { cursor: pointer; padding: 1rem; font-weight: 600; }

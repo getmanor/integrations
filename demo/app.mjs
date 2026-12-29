@@ -66,7 +66,7 @@ function powerControls(device, panel, title) {
   panel.append(label)
 }
 
-function cameraReadings(device, panel, title) {
+function readOnlyReadings(device, panel, title) {
   if (device.readings.every(r => r.state === 'offline')) {
     title.append(make('span','Offline','offline'))
     return
@@ -74,8 +74,8 @@ function cameraReadings(device, panel, title) {
   const list = make('dl')
   for (const reading of device.readings) {
     const value = reading.state !== 'available' ? stateLabel[reading.state]
-      : reading.kind === 'boolean' ? (reading.value ? 'Yes' : 'No') : reading.value + ' ' + reading.unit
-    list.append(make('dt',names[reading.key] ?? reading.key), make('dd',value))
+      : reading.kind === 'boolean' ? (reading.value ? 'Yes' : 'No') : String(reading.value) + (reading.unit ? ' ' + reading.unit : '')
+    list.append(make('dt',Object.hasOwn(names, reading.key) ? names[reading.key] : reading.key), make('dd',value))
   }
   panel.append(list)
 }
@@ -83,8 +83,22 @@ function cameraReadings(device, panel, title) {
 function render() {
   const snapshot = snapshotV2(entries)
   byId('snapshot').textContent = JSON.stringify(snapshot,null,2)
-  for (const provider of ['camera','tplink']) byId(provider).replaceChildren()
+  const groups = new Map([['camera', byId('camera')], ['tplink', byId('tplink')]])
+  for (const group of groups.values()) group.replaceChildren()
+  const grid = document.querySelector('.grid')
+  for (const section of grid.querySelectorAll('[data-adapter]')) section.remove()
   for (const device of snapshot.devices) {
+    // New adapters can reuse local device IDs. Keep their nodes and controls separate.
+    if (!groups.has(device.provider)) {
+      const section = make('section')
+      section.dataset.adapter = device.provider
+      const heading = make('h2', device.provider)
+      heading.append(make('small', 'Read-only'))
+      const group = make('div')
+      section.append(heading, group)
+      grid.append(section)
+      groups.set(device.provider, group)
+    }
     const panel = make('article')
     const title = make('div', null, 'title')
     const label = make('h3', device.name)
@@ -92,8 +106,8 @@ function render() {
     title.append(label)
     panel.append(title)
     if (device.provider === 'tplink') powerControls(device,panel,title)
-    else cameraReadings(device,panel,title)
-    byId(device.provider).append(panel)
+    else readOnlyReadings(device,panel,title)
+    groups.get(device.provider).append(panel)
   }
 }
 
