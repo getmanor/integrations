@@ -91,8 +91,13 @@ export async function setBridgePower(bindings, command, {listLights, trigger, co
         (Object.hasOwn(ack, 'deviceId') && ack.deviceId !== deviceId)) throw Error()
     // The list cache may echo the requested state immediately after a write.
     // confirm must take a new direct reading, even if the original state matched.
+    const startedAt = Date.now()
     const sample = await confirm(deviceId)
-    if (!record(sample) || sample.deviceId !== deviceId) throw Error()
+    const receivedAt = Date.now()
+    if (!record(sample) || sample.deviceId !== deviceId ||
+        !Number.isSafeInteger(sample.observedAt) || sample.observedAt < startedAt ||
+        sample.observedAt > receivedAt || receivedAt - sample.observedAt > 45_000 ||
+        sample.sampleAgeSec * 1000 > receivedAt - startedAt) throw Error()
     const [device] = snapshotV2([entry(target, sample)]).devices
     if (device.readings[0].value !== value) throw Error()
     return device

@@ -88,10 +88,31 @@ test('each direction gets one exact write followed by a separate fresh confirmat
     const result = await setBridgePower(bindings, {...command,value}, {
       listLights:async () => { calls.push('list'); return {...inventory, devices:[value ? sample : on]} },
       trigger:async request => { calls.push(request); return {...ack,state} },
-      confirm:async id => { calls.push(id); return value ? on : sample },
+      confirm:async id => { calls.push(id); return {...(value ? on : sample), observedAt:Date.now()} },
     })
     assert.deepEqual(calls, ['list',{deviceId:lamp.deviceId,state,exactDevice:true},lamp.deviceId])
     assert.deepEqual(result,device(lamp,power(value)))
+  }
+})
+
+test('a matching value must come from a fresh read after acknowledgement, even for a no-op', async t => {
+  let now = 100_000
+  t.mock.method(Date, 'now', () => now)
+  for (const getReading of [
+    () => on,
+    () => ({...on, observedAt:now - 1}),
+    () => ({...on, observedAt:now + 1}),
+    () => ({...on, observedAt:now, sampleAgeSec:45}),
+    () => { const observedAt = now; now += 45_001; return {...on, observedAt} },
+    () => { now--; return {...on, observedAt:now} },
+  ]) {
+    let writes = 0
+    await assert.rejects(setBridgePower(bindings, command, {
+      listLights:() => ({...inventory, devices:[on]}),
+      trigger:() => { writes++; now++; return ack },
+      confirm:getReading,
+    }), {message:'Bridge power change unconfirmed'})
+    assert.equal(writes, 1)
   }
 })
 
@@ -107,7 +128,7 @@ test('ambiguous writes are never retried, never reported as confirmed and never 
     await assert.rejects(setBridgePower(bindings,command,{
       listLights:() => inventory,
       trigger:() => { writes++; return reply === fail ? fail() : reply },
-      confirm:() => { confirmations++; return reading === fail ? fail() : reading },
+      confirm:() => { confirmations++; return reading === fail ? fail() : {...reading, observedAt:Date.now()} },
     }), {message:'Bridge power change unconfirmed'})
     assert.equal(writes,1)
     assert.equal(confirmations,reading ? 1 : 0)
