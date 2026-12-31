@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MANOR · Integration kit</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><strong>MANOR</strong><span>Integration kit</span><button type="button" id="reset">Reset examples</button></header>
+  <main>
+    <h1>Example home</h1>
+    <p class="intro">Switch a plug, dim the desk light or inspect a camera reading. All devices are simulated locally.</p>
+    <noscript>Enable JavaScript to run the examples.</noscript>
+    <div class="grid">
+      <section aria-labelledby="switches">
+        <h2 id="switches">TP-Link <small>Plugs &amp; lights</small></h2>
+        <div id="tplink"></div>
+      </section>
+      <section aria-labelledby="cameras">
+        <h2 id="cameras">Cameras <small>Read-only</small></h2>
+        <div id="camera"></div>
+      </section>
+    </div>
+    <p role="status" id="message" aria-atomic="true"></p>
+    <details>
+      <summary>View shared snapshot <small>JSON · v2</small></summary>
+      <pre id="snapshot" tabindex="0" aria-label="Snapshot JSON"></pre>
+    </details>
+  </main>
+</body>
+</html>

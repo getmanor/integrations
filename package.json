@@ -1,6 +1,6 @@
 {
   "name": "@getmanor/integrations",
-  "description": "Offline development kit for MANOR device integrations",
+  "description": "MANOR device adapters, offline examples and optional local host",
   "version": "0.1.0",
   "type": "module",
   "license": "Apache-2.0",

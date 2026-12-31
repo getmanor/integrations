@@ -7,3 +7,5 @@ Tests should show the difference between an offline device and a connected devic
 For a new device capability, first open an issue with a proposed data example, how an unavailable device should appear, and what actions a user can take. New controls need designs for all three clients. Do not include vendor SDKs, real account exports, private endpoints, captured credentials or home data.
 
 The development kit is separate from the MANOR release process. Merging an example here does not install it for customers.
+
+Keep live transports in [live/](live/) and make them opt-in. Tests use synthetic device responses. Exercise the failure cases without contacting hardware. Changes to live control should include a readback test, a mismatched-device test and a check that the command cannot run twice after a lost reply.
