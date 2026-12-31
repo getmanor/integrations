@@ -5,3 +5,9 @@ node_modules/
 *.jar
 *.class
 *.log
+
+# Local live-host files and optional Python environment
+.venv/
+__pycache__/
+*.pyc
+*.local.json

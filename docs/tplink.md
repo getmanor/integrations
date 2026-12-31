@@ -1,5 +1,7 @@
 # TP-Link plugs and lights
 
+[Connect a real device](live.md#tp-link-plugs-and-bulbs) with the opt-in local host. The examples below stay offline.
+
 The [v2 adapter](../adapters/tplink.mjs) uses invented rows and runs entirely in
 memory. Try these commands from the repository root with Node 22 or newer.
 

@@ -1,4 +1,5 @@
 // Host only. The caller owns authorization, transport, deadlines and direct reads.
+import {publicAlias} from './identity.mjs'
 import {isIP} from 'node:net'
 import {snapshotV2} from '../devices.mjs'
 
@@ -11,11 +12,14 @@ function checkBindings(bindings) {
   const selected = Array.from(bindings, binding => {
     if (!record(binding)) throw Error('Invalid bridge binding')
     const {id, name, deviceId} = binding
-    if (typeof deviceId !== 'string' || !/^[a-zA-Z0-9:_-]{3,128}$/.test(deviceId) ||
+    if (!publicAlias(id, name) || typeof deviceId !== 'string' || !/^[a-zA-Z0-9:_-]{3,128}$/.test(deviceId) ||
         isIP(deviceId) || seen.has(deviceId)) throw Error('Invalid or duplicate bridge identity')
     seen.add(deviceId)
     return {id, name, deviceId, allowPower: Object.hasOwn(binding, 'allowPower') && binding.allowPower === true}
   })
+  if (selected.some(({id, name}) => seen.has(id) || seen.has(name.trim()))) {
+    throw Error('Use public aliases distinct from device identifiers')
+  }
   // Validate public identifiers, uniqueness and names before any host call.
   snapshotV2(selected.map(binding => entry(binding)))
   return selected

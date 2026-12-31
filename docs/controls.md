@@ -1,5 +1,7 @@
 # Build a simulated command on Swift or Kotlin
 
+For authorized local commands with a fresh readback, see [the host guide](live.md#tp-link-plugs-and-bulbs). The examples below stay offline.
+
 The native control models take a v2 snapshot and a proposed value for one
 `provider`, `id` and `key`. On success they return a JSON object for the kit's
 `simulateV2` function. They read the snapshot and construct a command locally.

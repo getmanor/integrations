@@ -1,4 +1,5 @@
 // Opt-in host-side status only. No camera connection or media access.
+import {publicAlias} from './identity.mjs'
 const endpoint = 'http://127.0.0.1:9997/v3/paths/list?itemsPerPage=1000'
 const maxBytes = 1024 * 1024
 const validPath = value => typeof value === 'string' && value.length <= 128 &&
@@ -16,9 +17,7 @@ export function validateCameras(configs) {
     const {id, name, path} = config
     if (!validPath(path)) throw invalid
     const subPath = Object.hasOwn(config, 'subPath') ? config.subPath : path + '_sub'
-    if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,48}$/.test(id) || ids.has(id) ||
-        typeof name !== 'string' || !name.trim() || name.length > 60 ||
-        /[|@:/\\\p{Cc}\p{Cf}\u2028\u2029]/u.test(name) || /\b(?:\d{1,3}\.){3}\d{1,3}\b/.test(name) ||
+    if (!publicAlias(id, name) || ids.has(id) ||
         !validPath(subPath) || path === subPath ||
         paths.has(path) || paths.has(subPath)) throw invalid
     ids.add(id)

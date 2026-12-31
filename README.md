@@ -1,10 +1,12 @@
 # MANOR Integrations
 
-Develop a TP-Link plug or light adapter, or map camera status from any brand. The Node.js host, browser, Swift and Kotlin examples share one JSON snapshot. Give your coding agent the [adapter guide](AGENTS.md) and a fictional example to get started.
+Read camera status from a local MediaMTX server, check a TP-Link Kasa plug or dim a compatible bulb. One device snapshot feeds the web, Swift and Kotlin clients.
 
-**Local developer preview.** The kit uses invented devices and runs without a MANOR account, cloud service or hardware. It does not connect to a vendor, show video or install integrations in a home. Node.js 22 or newer is enough for the core examples.
+**[Connect a real device](docs/live.md)** with the optional local host. Camera status uses Node.js 22 or newer. Direct Kasa access also uses Python. You can also adapt an existing authorized bridge. Device control starts off and requires explicit opt-in.
 
-## Start with a device
+**[Explore the example home](demo/README.md)** without connecting anything. The examples use fictional devices, run locally and need no account, additional packages or hardware. The kit does not install software in a MANOR home or app.
+
+## Try the offline examples
 
 | Adapter | Try it |
 | --- | --- |
@@ -62,10 +64,11 @@ The starter writes one file under `providers/`. Follow its instructions to regis
 | --- | --- |
 | Map a switch that can be on, off, offline or unknown | [Fern switch](providers/fern.mjs) and [its test](tests/fern.test.mjs) |
 | Map an indoor or outdoor reading | [Frost sensor](providers/frost.mjs) |
+| Connect a device to your own backend | [Live host guide](docs/live.md) and [host API](live/host.mjs) |
 | Understand the backend example | [Contract](CONTRACT.md) and [offline host](lab.mjs) |
 | Compare mobile and web output | [Swift, Kotlin and JavaScript](clients/README.md) |
 | Propose a new device type | [Contribution guide](CONTRIBUTING.md) |
 
-This is a local development tool. Review third-party code before running it. Node executes it with your permissions. Keep credentials, real device exports and household data out of the project. Product names identify example data formats. The kit has no vendor affiliation.
+This is a local development tool. Review third-party code before running it. Node executes it with your permissions. Keep credentials, real device exports and household data out of the project. The kit has no vendor affiliation.
 
 [MANOR](https://mymanor.click) · [Security](SECURITY.md) · [Apache License 2.0](LICENSE)

@@ -46,7 +46,7 @@ test('bad bindings and ambiguous or unsuccessful inventories fail closed', async
   let calls = 0
   for (const invalid of [
     [lamp,{...fan, id:lamp.id}], [lamp,{...fan, deviceId:lamp.deviceId}],
-    [{...lamp, deviceId:'::1'}], [{...lamp, deviceId:'a b'}], [{...lamp, name:'|'}],
+    [{...lamp, id:lamp.deviceId}], [{...lamp, name:lamp.deviceId}], [{...lamp, deviceId:'::1'}], [{...lamp, deviceId:'a b'}], [{...lamp, name:'|'}],
   ]) {
     await assert.rejects(readBridge(invalid, {listLights:() => { calls++ }}))
   }

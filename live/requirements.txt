@@ -1,0 +1,2 @@
+# Optional for direct Kasa access. The camera and bridge adapters use Node only.
+python-kasa==0.10.2

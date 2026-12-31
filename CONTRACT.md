@@ -37,7 +37,7 @@ This format models presentation and simulation only. It supplies no authority to
 
 # Device snapshot v2
 
-Use [devices.mjs](devices.mjs) to present a device with several readings. The original v1 host, clients and providers keep their own format. A v2 client explicitly requests v2 data. Each snapshot describes one example home.
+Use [devices.mjs](devices.mjs) to present a device with several readings. The original v1 host, clients and providers keep their own format. A v2 client explicitly requests v2 data. Each snapshot describes one home.
 
 ```json
 {
@@ -61,4 +61,4 @@ Use [devices.mjs](devices.mjs) to present a device with several readings. The or
 - Call `simulateV2({provider:'tplink', id:'light-a', key:'brightness', value:36})` for one confirmed device. Plugs accept boolean power. Dimmable lights also accept whole brightness values from 1 through 100. Cameras are read-only. A stale or missing reading cannot authorize a simulated change.
 - For a sequence, `applySimulation(command, entries)` returns a new entries array and one confirmed device. Keep entries in the local host. Pass only the result of `snapshotV2(entries)` or the confirmed public device to clients.
 
-Hosts assign stable public aliases before mapping. Keep credentials, addresses, live transport, access checks and storage in the host. Never give the kit a real feed or device export. The camera example uses status fields only. An adapter has no authority over a home.
+Hosts assign stable public aliases before mapping. Keep credentials, addresses, live transport, access checks and storage in the host. The optional [local host](docs/live.md) accepts private bindings and projects only v2 data. Keep raw feeds and exports out of adapters, clients and the checkout. The camera example uses status fields only. An adapter has no authority over a home.

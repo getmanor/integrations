@@ -1,5 +1,7 @@
 # General camera
 
+[Connect a real device](live.md#camera-status) with the opt-in local host. The examples below stay offline.
+
 This read-only v2 example maps invented status samples. It never connects to a
 camera, opens a stream, records video or runs detection.
 
